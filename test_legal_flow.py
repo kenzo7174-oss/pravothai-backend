@@ -39,6 +39,7 @@ class LegalAnswers(unittest.IsolatedAsyncioTestCase):
                 request_body = json.loads(request.content)
                 if request_body["text"]["format"]["name"] == "question_route":
                     return httpx.Response(200, json=route_fixture("legal"))
+                self.assertEqual(request_body["model"], "gpt-5.4-mini")
                 self.assertEqual(request_body["tools"][0]["type"], "web_search")
                 self.assertIn("mfa.go.th", request_body["tools"][0]["filters"]["allowed_domains"])
                 self.assertEqual(request_body["tool_choice"], "required")
@@ -114,6 +115,7 @@ class GeneralAnswers(unittest.IsolatedAsyncioTestCase):
         reply = json.loads(await generate_legal_reply(client, [("user", "Привет!")]))["message"]
         await client.close()
         self.assertEqual(len(seen), 2)
+        self.assertEqual(seen[1]["model"], "gpt-5.4-mini")
         self.assertFalse(needs_contact_form(reply))
         self.assertIn("Здравствуйте", reply)
 

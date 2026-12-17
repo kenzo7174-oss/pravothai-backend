@@ -36,9 +36,9 @@ questions unless a visitor states different circumstances; applicable conditions
 must be explicit in the answer.
 
 Web search is charged by OpenAI separately from free Render hosting. Legal
-questions are capped at three search-tool calls and 2,500 output tokens (including reasoning). Legal search uses `gpt-5-mini`
+questions are capped at three search-tool calls and 2,500 output tokens (including reasoning). Legal search uses `gpt-5.4-mini`
 for supported source metadata. Classification uses a short `gpt-4o` call; general
-answers use `gpt-5-mini` with up to two search calls and 2,000 output tokens.
+answers use `gpt-5.4-mini` with up to two search calls and 2,000 output tokens.
 Other existing AI utilities retain their model setting.
 
 ## Render configuration
